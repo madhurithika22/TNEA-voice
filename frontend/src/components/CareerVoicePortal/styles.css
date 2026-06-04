@@ -1,0 +1,476 @@
+/* ============================================================
+   CareerVoicePortal — Isolated Style Module
+   All selectors are prefixed `.career-portal-*` or `.portal-*`
+   to prevent collisions with any host application stylesheet.
+   ============================================================ */
+
+/* ── Google Font Import ──────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+/* ── CSS Custom Properties (scoped) ─────────────────────────── */
+.career-portal-root {
+  --cp-bg-glass: rgba(10, 12, 20, 0.82);
+  --cp-border: rgba(255, 255, 255, 0.08);
+  --cp-accent: #7c6af7;
+  --cp-accent-glow: rgba(124, 106, 247, 0.35);
+  --cp-accent-2: #38e8d4;
+  --cp-text-primary: #f0eff8;
+  --cp-text-muted: #8b8fa8;
+  --cp-bot-bubble: rgba(255, 255, 255, 0.06);
+  --cp-user-bubble: rgba(124, 106, 247, 0.22);
+  --cp-success: #34d399;
+  --cp-error: #f87171;
+  --cp-fab-size: 58px;
+  --cp-chat-width: 350px;
+  --cp-chat-height: 470px;
+  --cp-radius: 18px;
+  --cp-font: 'DM Sans', system-ui, sans-serif;
+  --cp-mono: 'Space Mono', monospace;
+}
+
+/* ── FAB Button ──────────────────────────────────────────────── */
+.career-portal-fab {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: var(--cp-fab-size);
+  height: var(--cp-fab-size);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cp-accent), #5b50e8);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 0 0 var(--cp-accent-glow),
+    0 8px 32px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 9999;
+  animation: portal-fab-pulse 3s ease-in-out infinite;
+}
+
+.career-portal-fab:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 8px var(--cp-accent-glow),
+    0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.career-portal-fab:active {
+  transform: scale(0.96);
+}
+
+.career-portal-fab svg {
+  color: #fff;
+  width: 24px;
+  height: 24px;
+}
+
+@keyframes portal-fab-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--cp-accent-glow), 0 8px 32px rgba(0,0,0,0.5); }
+  50%       { box-shadow: 0 0 0 10px transparent, 0 8px 32px rgba(0,0,0,0.5); }
+}
+
+/* ── Chat Window ─────────────────────────────────────────────── */
+.career-portal-window {
+  position: fixed;
+  bottom: calc(var(--cp-fab-size) + 38px);
+  right: 25px;
+  width: var(--cp-chat-width);
+  height: var(--cp-chat-height);
+  border-radius: var(--cp-radius);
+  background: var(--cp-bg-glass);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--cp-border);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(124, 106, 247, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 9998;
+  font-family: var(--cp-font);
+  transform-origin: bottom right;
+  animation: portal-window-in 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes portal-window-in {
+  from { opacity: 0; transform: scale(0.88) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+.portal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--cp-border);
+  flex-shrink: 0;
+  background: rgba(124, 106, 247, 0.07);
+}
+
+.portal-header-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cp-accent), var(--cp-accent-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.portal-header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.portal-header-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--cp-text-primary);
+  letter-spacing: 0.01em;
+}
+
+.portal-header-status {
+  font-size: 11px;
+  color: var(--cp-text-muted);
+  margin-top: 1px;
+}
+
+.portal-header-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--cp-text-muted);
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s, background 0.15s;
+}
+
+.portal-header-close:hover {
+  color: var(--cp-text-primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* ── Message Area ────────────────────────────────────────────── */
+.portal-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 106, 247, 0.3) transparent;
+}
+
+.portal-messages::-webkit-scrollbar {
+  width: 4px;
+}
+
+.portal-messages::-webkit-scrollbar-thumb {
+  background: rgba(124, 106, 247, 0.4);
+  border-radius: 4px;
+}
+
+/* ── Message Bubbles ─────────────────────────────────────────── */
+.portal-message {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+  animation: portal-msg-in 0.22s ease both;
+}
+
+@keyframes portal-msg-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.portal-message.portal-message--bot {
+  align-self: flex-start;
+}
+
+.portal-message.portal-message--user {
+  align-self: flex-end;
+}
+
+.portal-bubble {
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--cp-text-primary);
+  word-break: break-word;
+}
+
+.portal-message--bot .portal-bubble {
+  background: var(--cp-bot-bubble);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom-left-radius: 4px;
+}
+
+.portal-message--user .portal-bubble {
+  background: var(--cp-user-bubble);
+  border: 1px solid rgba(124, 106, 247, 0.25);
+  border-bottom-right-radius: 4px;
+}
+
+.portal-message-label {
+  font-size: 10.5px;
+  color: var(--cp-text-muted);
+  margin-bottom: 3px;
+  font-family: var(--cp-mono);
+  letter-spacing: 0.03em;
+}
+
+.portal-message--bot .portal-message-label { padding-left: 4px; }
+.portal-message--user .portal-message-label { padding-right: 4px; align-self: flex-end; }
+
+/* ── Typing Loader ───────────────────────────────────────────── */
+.portal-loader {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  background: var(--cp-bot-bubble);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  border-bottom-left-radius: 4px;
+}
+
+.portal-loader-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cp-accent);
+  animation: portal-dot-bounce 1.2s ease-in-out infinite;
+}
+
+.portal-loader-dot:nth-child(2) { animation-delay: 0.18s; }
+.portal-loader-dot:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes portal-dot-bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%           { transform: scale(1);   opacity: 1; }
+}
+
+/* ── Soundwave Indicator ─────────────────────────────────────── */
+.portal-soundwave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 16px;
+  background: rgba(124, 106, 247, 0.08);
+  border-top: 1px solid var(--cp-border);
+  flex-shrink: 0;
+}
+
+.portal-soundwave-bar {
+  width: 3px;
+  height: 16px;
+  background: linear-gradient(to top, var(--cp-accent), var(--cp-accent-2));
+  border-radius: 3px;
+  animation: portal-wave 0.9s ease-in-out infinite alternate;
+}
+
+.portal-soundwave-bar:nth-child(1)  { animation-delay: 0.00s; }
+.portal-soundwave-bar:nth-child(2)  { animation-delay: 0.07s; }
+.portal-soundwave-bar:nth-child(3)  { animation-delay: 0.14s; }
+.portal-soundwave-bar:nth-child(4)  { animation-delay: 0.21s; }
+.portal-soundwave-bar:nth-child(5)  { animation-delay: 0.28s; }
+.portal-soundwave-bar:nth-child(6)  { animation-delay: 0.21s; }
+.portal-soundwave-bar:nth-child(7)  { animation-delay: 0.14s; }
+.portal-soundwave-bar:nth-child(8)  { animation-delay: 0.07s; }
+.portal-soundwave-bar:nth-child(9)  { animation-delay: 0.00s; }
+.portal-soundwave-bar:nth-child(10) { animation-delay: 0.07s; }
+.portal-soundwave-bar:nth-child(11) { animation-delay: 0.14s; }
+
+@keyframes portal-wave {
+  from { transform: scaleY(0.3); }
+  to   { transform: scaleY(1.0); }
+}
+
+.portal-soundwave-label {
+  font-size: 11px;
+  color: var(--cp-accent);
+  font-family: var(--cp-mono);
+  margin-left: 8px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Input / Controls Footer ─────────────────────────────────── */
+.portal-controls {
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--cp-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.portal-controls-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.portal-mic-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+}
+
+.portal-mic-btn--idle {
+  background: rgba(124, 106, 247, 0.18);
+  border: 1.5px solid rgba(124, 106, 247, 0.4);
+  color: var(--cp-accent);
+}
+
+.portal-mic-btn--idle:hover {
+  background: rgba(124, 106, 247, 0.28);
+  transform: scale(1.06);
+}
+
+.portal-mic-btn--recording {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border: 1.5px solid rgba(239, 68, 68, 0.6);
+  color: #fff;
+  animation: portal-mic-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes portal-mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
+.portal-mic-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.portal-send-btn {
+  flex: 1;
+  height: 44px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--cp-accent), #5b50e8);
+  color: #fff;
+  font-family: var(--cp-font);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.portal-send-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.portal-send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.portal-transcript-preview {
+  font-size: 12px;
+  color: var(--cp-text-muted);
+  font-style: italic;
+  padding: 0 2px;
+  min-height: 16px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Error Toast ─────────────────────────────────────────────── */
+.portal-error-toast {
+  font-size: 11.5px;
+  color: var(--cp-error);
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: 8px;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+/* ── Completion Badge ────────────────────────────────────────── */
+.portal-complete-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 16px;
+  border-top: 1px solid var(--cp-border);
+  background: rgba(52, 211, 153, 0.05);
+  flex-shrink: 0;
+}
+
+.portal-complete-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.15);
+  border: 1.5px solid rgba(52, 211, 153, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cp-success);
+  animation: portal-complete-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes portal-complete-pop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.portal-complete-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cp-success);
+  font-family: var(--cp-mono);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* ── Turn counter pill ───────────────────────────────────────── */
+.portal-turn-pill {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cp-accent-2);
+  color: #0a0c14;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--cp-mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--cp-bg-glass);
+}
